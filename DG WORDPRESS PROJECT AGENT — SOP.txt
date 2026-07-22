@@ -1,0 +1,463 @@
+==========================================
+DG WORDPRESS PROJECT AGENT — SOP
+==========================================
+Last updated: 2026-07-06
+==========================================
+
+
+==========================================
+STEP 1 — PRE-PROJECT DOCUMENT CHECK
+==========================================
+
+Before starting any project, you should have two documents:
+  - Proposal   (prepared by Sales team)
+  - SRS        (prepared by PM)
+
+1. Save both documents here:
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\project-docs\proposal.pdf
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\project-docs\srs.pdf
+
+   (Create this folder manually before running the check)
+
+2. Open Claude Code and type:
+   "Proposal and SRS are in project-docs/ folder. Run the pre-project check."
+
+Claude will read both documents and produce a report with two sections:
+
+   CHECK 1 — PROPOSAL vs SRS GAPS
+   - Things in Proposal but missing from SRS
+   - Things in SRS but missing from Proposal
+
+   CHECK 2 — SRS vs WORDPRESS AGENT MISMATCHES
+   - Flags anything described incorrectly for our WordPress stack
+   - Example: SRS says "Social Media Module" but in our system
+     social links are just a Theme Settings field — not a module
+   - Generates corrected description + question for PM
+
+   QUESTIONS FOR PM
+   - Numbered list of all questions from both checks
+
+3. Share the questions list with the PM
+4. Wait for PM to answer and update the SRS if needed
+5. Then proceed to Step 1B below
+
+NOTE: This is not a hard stop — boilerplate copy can happen in parallel.
+      But do not start the backend build until PM questions are resolved.
+
+------------------------------------------
+STEP 1B — RE-CHECK UPDATED SRS
+------------------------------------------
+
+When PM sends the updated SRS:
+
+1. Save the updated file here (replace the old one):
+   project-docs/srs.pdf
+
+2. Tell Claude:
+   "PM sent the updated SRS. Run the re-check."
+
+Claude will:
+- Compare the updated SRS against every question from the original report
+- Confirm which issues are fixed and which are still open
+- Produce a re-check report:
+
+   FIXED:      [issues resolved]
+   STILL OPEN: [issues not yet fixed]
+   NEW ISSUES: [anything new found]
+
+3. If all issues are fixed — proceed to Step 2 (New Project Setup)
+4. If issues remain — share remaining questions with PM and repeat
+
+------------------------------------------
+STEP 1C — SRS vs HTML CHECK
+------------------------------------------
+
+When HTML zip arrives from the HTML team:
+
+1. Extract the zip
+2. Place the HTML folder here:
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\html\
+
+3. Tell Claude:
+   "HTML files are in html/ folder. Run SRS vs HTML check."
+
+Claude will:
+- Read the final approved SRS
+- Read all HTML files
+- Compare and produce a report:
+
+   IN SRS BUT MISSING FROM HTML:  [list]
+   IN HTML BUT NOT IN SRS:        [list]
+   MATCHED (exists in both):      [list]
+   QUESTIONS FOR PM / HTML TEAM:  [numbered list]
+
+4. Share gaps with PM or HTML team and get clarification
+5. After gaps are resolved — proceed to Step 3 (Project Kickoff)
+
+
+==========================================
+STEP 2 — NEW PROJECT SETUP
+==========================================
+
+HOW TO OPEN CLAUDE CODE (choose one):
+
+OPTION 1 — VSCode (Recommended)
+  - Open VSCode
+  - File > Open Folder > D:\wampp\www\dg-starter
+  - Open terminal inside VSCode (Ctrl + `)
+  - Type: claude
+  Best for: seeing file changes and diffs side by side while Claude works
+
+OPTION 2 — VSCode Claude Code Extension (Best experience)
+  - Install the Claude Code extension in VSCode
+  - Open the project folder in VSCode
+  - Use the Claude Code sidebar directly
+  Best for: full integration — no terminal switching needed
+
+OPTION 3 — PowerShell
+  - Open PowerShell
+  - cd D:\wampp\www\dg-starter
+  - Type: claude
+  Best for: quick tasks without VSCode open
+
+------------------------------------------
+
+Inside Claude Code (any option above), type:
+  "New project called {clientname}"
+
+Inside Claude Code, type:
+  "New project called {clientname}"
+
+Claude Code will automatically:
+- Copy dg-starter to D:\wampp\www\{clientname}\wp-content\themes\{clientname}
+- Find-replace all prefixes in all .php files
+- Update style.css (Theme Name, Text Domain)
+- Ask you for the GitHub repo URL
+- Run git init, set remote, create .gitignore, push first commit
+
+You do manually after:
+- Install WordPress at D:\wampp\www\{clientname}
+- Create database in phpMyAdmin
+- Run WP installer at http://localhost/{clientname}
+- Install plugins: ACF Pro, Contact Form 7, WPML (if needed)
+- Activate theme
+- Settings > Permalinks > Save (flush rewrite rules)
+
+
+==========================================
+STEP 3 — PROJECT KICKOFF
+==========================================
+
+After WordPress is set up, open Claude Code inside the project theme folder:
+  cd D:\wampp\www\{clientname}\wp-content\themes\{clientname}
+  claude
+
+Claude will ask:
+  "What assets do you have right now for this project?
+   1. Figma link (I will read it via MCP directly)
+   2. Figma images only (exported and saved in figma-design-images/)
+   3. HTML files only (already in html/ folder)
+   Which one? This decides how we work."
+
+Choose the path that matches what you have.
+
+------------------------------------------
+PATH A — You have HTML files (option 3)
+------------------------------------------
+
+IMPORTANT RULES:
+- Backend must be fully complete before any frontend starts
+- Never build everything in one go
+- Always stop and wait for approval before next phase
+- You decide the order of pages and CPTs
+
+1. Place HTML files here:
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\html\
+
+2. Tell Claude:
+   "HTML files are now in the html/ folder. Start the kickoff."
+
+------------------------------------------
+PHASE 1 — Analyze HTML. No code written yet.
+------------------------------------------
+Claude reads all HTML files and reports:
+- All CPTs found
+- All pages found
+- All sections per page
+- Theme Options needed
+- Any AJAX components
+Then stops and asks for your confirmation.
+
+------------------------------------------
+PHASE 2 — Finalize CPTs
+------------------------------------------
+Claude lists CPTs with slugs and asks:
+"Are these correct? Anything to add or remove?"
+After your approval → writes inc/cpt.php only. Stops.
+
+------------------------------------------
+PHASE 3 — CPT ACF Fields (one at a time)
+------------------------------------------
+For each CPT:
+- Claude prepares questions about fields found
+- You answer
+- Claude writes ACF field group with tabs
+- You confirm → you decide which CPT is next
+
+------------------------------------------
+PHASE 4 — Theme Options Backend
+------------------------------------------
+- Header: Claude asks questions → you answer → writes fields → confirm
+- Footer: Claude asks questions → you answer → writes fields → confirm
+- Other global options same process
+
+------------------------------------------
+PHASE 5 — Homepage Backend
+------------------------------------------
+- Claude prepares questions about homepage sections
+- You answer
+- Claude writes homepage ACF field group with tabs
+- You confirm
+
+------------------------------------------
+PHASE 6 — Inner Pages Backend (one at a time)
+------------------------------------------
+- You decide which page to do next
+- Claude prepares questions about that page
+- You answer
+- Claude writes ACF field group with tabs
+- You review and confirm
+- You decide the next page
+
+------------------------------------------
+PHASE 7 — Full Backend Review
+------------------------------------------
+- Claude lists all field groups written
+- You confirm everything is complete
+- Flush permalinks: Settings > Permalinks > Save
+
+------------------------------------------
+PHASE 8 — Frontend Conversion (new session)
+------------------------------------------
+Start a NEW Claude Code session for frontend.
+- You decide which page to convert first
+- Claude converts HTML to dynamic template
+- You review and confirm
+- You decide the next page
+
+------------------------------------------
+PATH B — Figma images only (option 2)
+------------------------------------------
+Use this when HTML team hasn't delivered yet.
+
+1. Export all Figma screens as images
+2. Save them to:
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\figma-design-images\
+
+3. Tell Claude:
+   "Figma images are in figma-design-images/. Start the kickoff."
+
+4. Claude will ask you to clarify:
+   - Which screens are PAGES? (About, Contact, Services etc.)
+   - Which screens are CPTs? (News, Team, Portfolio etc.)
+   - Any sections that repeat across multiple pages?
+
+5. After your answers, Claude will:
+   - Step 0: Read reference projects for patterns
+   - Produce full backend plan (CPTs, ACF fields, options sub-pages)
+   - Ask you to confirm or adjust
+
+6. After approval, Claude builds the backend only:
+   inc/cpt.php, inc/options.php, inc/acf-fields.php
+
+7. Claude stops and waits for HTML files.
+
+When HTML files arrive:
+   Place them in: html/ folder
+   Tell Claude: "HTML files are now in the html/ folder."
+   Claude will compare HTML against the built backend,
+   add any missing fields, and convert everything to templates.
+
+------------------------------------------
+PATH C — Figma link via MCP (option 1)
+------------------------------------------
+Use this when you have direct Figma file access.
+
+1. Share the Figma file URL with Claude in the chat.
+2. Claude reads the design directly via MCP — no image exports needed.
+3. Flow continues same as Path B from Step 4 onwards.
+
+
+==========================================
+STEP 4 — UPDATED HTML ARRIVED AFTER DEVELOPMENT STARTED
+==========================================
+
+Use this when you started development on old HTML and the
+final QA-approved HTML has now arrived with changes.
+
+1. Overwrite the html/ folder with the new final HTML files:
+   D:\wampp\www\{clientname}\wp-content\themes\{clientname}\html\
+
+2. Tell Claude:
+   "New final QA-approved HTML has arrived.
+   Compare it against what is already built and report the differences."
+
+Claude will read the new HTML and compare against everything
+already built and produce a diff report:
+
+   ALREADY BUILT AND UNCHANGED: [no action needed]
+   MODIFIED IN NEW HTML:        [sections or fields that changed]
+   NEW SECTIONS IN NEW HTML:    [did not exist in old HTML]
+   REMOVED IN NEW HTML:         [existed before but gone now]
+
+3. Review the report
+4. Approve what to change
+5. Claude updates ONLY what changed:
+   - Unchanged  → skipped completely
+   - Modified   → only affected fields/sections updated
+   - New        → new ACF fields + new template section created
+   - Removed    → commented out only, never deleted
+
+GOLDEN RULE: Never rebuild from scratch when updated HTML arrives.
+             Always diff and update only what changed.
+
+
+==========================================
+STEP 5 — ADDING NEW PAGES LATER
+==========================================
+
+When new designs arrive after the initial build, tell Claude:
+  "New pages have been added" or "More designs arrived"
+
+Claude will:
+1. Read current inc/acf-fields.php and inc/cpt.php first
+2. Read the new Figma pages or HTML files you provide
+3. Report what already exists vs what is new:
+     "These fields already exist: [list]
+      These are new and need to be added: [list]
+      These CPTs already exist: [list]
+      These new CPTs are needed: [list]"
+4. Wait for your approval before touching anything
+5. Add ONLY the new fields and CPTs — never modify existing ones
+6. Confirm what was added and what was skipped
+
+
+==========================================
+STEP 6 — CLIENT DESIGN CHANGES
+==========================================
+
+When the client changes the design, tell Claude:
+  "Client made changes" or "Updated Figma link: {url}"
+
+Claude will:
+1. Read the updated Figma file via MCP
+2. Read current inc/acf-fields.php, inc/cpt.php, and front-page.php
+3. Produce a change report:
+     REMOVED from design: [list]
+     MODIFIED in design:  [list]
+     NEW in design:       [list]
+     UNCHANGED:           [list]
+4. Wait for your decision on each item
+5. After approval, handle changes:
+     REMOVED  → comment out get_template_part() only, never delete ACF fields
+     MODIFIED → update only the specific fields that changed
+     NEW      → add ACF fields + new section file + add to front-page.php
+6. Final summary + permalink flush reminder if any CPTs were added
+
+GOLDEN RULE: Never delete anything permanently on first request.
+Always comment out before deleting. Always wait for approval.
+
+
+==========================================
+SECTION SHOW / HIDE — CRITICAL CONVENTION
+==========================================
+
+Every section on every page MUST have a show/hide toggle.
+This is ALWAYS the first field in every section group.
+
+ACF field:
+  Label:   Section Show / Hide
+  Name:    {section}_show
+  Type:    true_false (toggle UI)
+  Default: 1 (visible by default)
+
+Template usage:
+  <?php if( get_field('{section}_show') ) : ?>
+      <?php get_template_part('includes/home-sections/section-{name}'); ?>
+  <?php endif; ?>
+
+Rules:
+- No section is ever built without this toggle
+- Applies to homepage, inner pages, and CPT templates
+- Always first field before any content fields
+- Default is always ON (1)
+
+
+==========================================
+ACF FIELD RULES — QUICK REFERENCE
+==========================================
+
+Homepage fields:
+  param: page_type == front_page
+  NEVER under Theme Settings
+
+Inner page fields:
+  param: page_template == template-{name}.php
+
+CPT fields:
+  param: post_type == {prefix}_{cpt_slug}
+
+Theme Settings contains ONLY:
+  Header, Footer, Social Links, News Settings, 404
+  (global settings that appear on EVERY page)
+
+Never put under Theme Settings:
+  Homepage sections, inner page content, CPT fields
+
+Field key format:    field_{prefix}_{section}_{field_name}
+Group key format:    group_{prefix}_{section_or_page}
+
+Reference projects (gold standard for patterns):
+  D:\wampp\www\dg-starter\references\baraya\
+
+
+==========================================
+REQUIRED PLUGINS
+==========================================
+
+- ACF Pro
+- Contact Form 7
+- WPML (if multilingual project)
+
+After activating theme or adding CPTs:
+  Settings > Permalinks > Save
+
+
+==========================================
+FOLDER STRUCTURE DURING DEVELOPMENT
+==========================================
+
+{theme-slug}/
+├── figma-design-images/   <- Figma screens exported as images
+├── html/                  <- HTML files from HTML team (extracted zip)
+├── inc/
+│   ├── acf-fields.php     <- All ACF field groups
+│   ├── cpt.php            <- Custom Post Types
+│   ├── options.php        <- ACF Options Pages
+│   ├── enqueue.php
+│   └── ...
+├── includes/
+│   ├── inner-hero.php
+│   ├── loader.php
+│   └── home-sections/     <- One file per homepage section
+├── assets/
+│   ├── css/
+│   └── js/
+├── front-page.php
+├── template-*.php
+└── functions.php
+
+
+==========================================
+END OF SOP
+==========================================

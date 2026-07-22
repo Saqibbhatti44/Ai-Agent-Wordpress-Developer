@@ -1,0 +1,388 @@
+==========================================
+DG WORDPRESS AGENT — PROMPT CHEAT SHEET
+==========================================
+A simple list of what to type and when.
+==========================================
+
+
+==========================================
+PHASE 1 — STARTING A NEW PROJECT
+==========================================
+
+PROMPT:
+"New project called {clientname}"
+
+WHEN: You are inside D:\wampp\www\dg-starter in Claude Code
+WHAT IT DOES:
+- Copies boilerplate to new project folder
+- Renames all prefixes
+- Updates style.css
+- Asks for GitHub repo URL
+- Does git init, first commit, push
+
+
+==========================================
+PHASE 2 — PRE-PROJECT DOCUMENT CHECK
+==========================================
+
+PROMPT:
+"Proposal and SRS are in project-docs/ folder. Run the pre-project check."
+
+WHEN: After you save proposal.pdf and srs.pdf in project-docs/ folder
+WHAT IT DOES:
+- Compares Proposal vs SRS — finds gaps
+- Compares SRS vs WordPress agent — finds wrong descriptions
+- Gives you a list of questions to send to PM
+
+------------------------------------------
+
+PROMPT:
+"PM sent the updated SRS. Run the re-check."
+
+WHEN: PM sends the updated SRS after fixing issues
+WHAT IT DOES:
+- Checks every original question one by one
+- Confirms what is fixed and what is still open
+- Gives you remaining questions if any
+
+------------------------------------------
+
+PROMPT:
+"HTML files are in html/ folder. Run SRS vs HTML check."
+
+WHEN: HTML zip arrives — after you extract and place files in html/ folder
+WHAT IT DOES:
+- Compares SRS against HTML files
+- Finds things in SRS missing from HTML
+- Finds things in HTML not in SRS
+- Gives you questions for PM or HTML team
+
+
+==========================================
+PHASE 3 — PROJECT KICKOFF
+==========================================
+
+PROMPT:
+"Start the kickoff."
+
+WHEN: After WordPress is set up and you are inside the project theme folder
+WHAT IT DOES:
+- Asks you which assets you have:
+  1. Figma link
+  2. Figma images only
+  3. HTML files only
+- Then follows the correct path
+
+
+==========================================
+PHASE 4 — DEVELOPMENT (HTML PATH)
+==========================================
+
+IMPORTANT: Backend first. Frontend after. Never mix both.
+Always one phase at a time. Always wait for confirmation.
+
+--- STEP 1: Start the analysis ---
+
+PROMPT:
+"HTML files are now in the html/ folder. Start the kickoff.
+Read all HTML files and report what you find.
+Do not write any code yet."
+
+--- STEP 2: After analysis — finalize CPTs ---
+
+PROMPT:
+"These CPTs look correct. Go ahead and write inc/cpt.php only. Stop after that."
+
+--- STEP 3: CPT ACF fields — one at a time ---
+
+PROMPT:
+"Prepare your questions for the {CPT name} CPT.
+Wait for my answers before writing anything."
+
+After answering:
+"Go ahead and write the ACF fields for {CPT name}. Stop after that."
+
+Then:
+"Next CPT is {CPT name}. Prepare your questions."
+
+--- STEP 4: Theme Options ---
+
+PROMPT:
+"Prepare your questions for the Header fields. Wait for my answers."
+
+After answering:
+"Write the header ACF fields. Stop after that."
+
+Repeat same for Footer and other options.
+
+--- STEP 5: Homepage backend ---
+
+PROMPT:
+"Prepare your questions for the Homepage. Wait for my answers."
+
+After answering:
+"Write the homepage ACF field group with tabs. Stop after that."
+
+--- STEP 6: Inner pages — one at a time ---
+
+PROMPT:
+"Next page is {page name}. Prepare your questions. Wait for my answers."
+
+After answering:
+"Write the ACF field group for {page name} with tabs. Stop after that."
+
+Repeat — you always decide which page is next.
+
+--- STEP 7: Backend complete ---
+
+PROMPT:
+"Do a full backend review. List all field groups written."
+
+--- STEP 8: Frontend — new session ---
+
+Open a NEW Claude Code session then:
+
+PROMPT:
+"Backend is complete. Start frontend conversion.
+First page is {page name}. Convert HTML to dynamic template. Stop after that."
+
+Repeat — you always decide which page is next.
+
+------------------------------------------
+
+--- If you have Figma images only ---
+
+PROMPT:
+"Figma images are in figma-design-images/. Start the kickoff."
+
+WHEN: You have exported Figma screens and saved them in figma-design-images/
+WHAT IT DOES:
+- Asks you which screens are pages and which are CPTs
+- Plans backend only
+- Asks you to confirm
+- Builds backend: cpt.php, options.php, acf-fields.php
+- Stops and waits for HTML files
+
+------------------------------------------
+
+--- When HTML arrives after Figma path ---
+
+PROMPT:
+"HTML files are now in the html/ folder."
+
+WHEN: HTML team delivers files after backend was already built from Figma
+WHAT IT DOES:
+- Compares HTML against already built backend
+- Reports any missing fields or sections
+- Asks approval then adds missing items
+- Converts all HTML to dynamic WordPress templates
+
+
+==========================================
+PHASE 5 — UPDATED HTML ARRIVED
+==========================================
+
+PROMPT:
+"New final QA-approved HTML has arrived.
+Compare it against what is already built and report the differences."
+
+WHEN: You started development on old HTML and final approved HTML has now arrived
+WHAT IT DOES:
+- Compares new HTML against everything already built
+- Reports: unchanged / modified / new / removed sections
+- Waits for your approval
+- Updates only what changed — never rebuilds from scratch
+
+
+==========================================
+PHASE 6 — ADDING NEW PAGES
+==========================================
+
+PROMPT:
+"New pages have been added."
+or
+"More designs arrived."
+
+WHEN: New pages or sections arrive after initial build is done
+WHAT IT DOES:
+- Reads current acf-fields.php and cpt.php first
+- Reads new designs you provide
+- Reports what already exists vs what is new
+- Waits for approval
+- Adds only new fields and CPTs — never touches existing ones
+
+
+==========================================
+PHASE 7 — CLIENT DESIGN CHANGES
+==========================================
+
+PROMPT:
+"Client made changes."
+or
+"Updated Figma link: {url}"
+
+WHEN: Client requests changes to the design after development started
+WHAT IT DOES:
+- Reads updated Figma via MCP
+- Reads current built files
+- Produces change report: removed / modified / new / unchanged
+- Waits for your decision on each change
+- Handles removed sections by commenting out only — never deletes
+- Adds new sections following all conventions
+
+
+==========================================
+RESUMING AFTER LAPTOP SHUTDOWN
+==========================================
+
+PROMPT (tell Claude where you left off):
+"We already ran the pre-project check. Questions sent to PM.
+Waiting for updated SRS. Do not start backend build yet."
+
+or
+
+"Backend is already built. HTML files are in html/ folder.
+Continue with frontend template conversion."
+
+or
+
+"We were in the middle of converting HTML templates.
+{pagename}.php was done. Continue from {next page}."
+
+WHEN: Session was interrupted and you are reopening Claude Code
+WHAT IT DOES:
+- Claude understands current state
+- Continues from where you left off
+- Does not redo completed work
+
+
+==========================================
+QUICK REFERENCE — WHERE TO OPEN CLAUDE CODE
+==========================================
+
+For new project setup:
+  Open VSCode → D:\wampp\www\dg-starter → terminal → claude
+
+For working on existing project:
+  Open VSCode → D:\wampp\www\{project}\wp-content\themes\{slug} → terminal → claude
+
+
+==========================================
+QUICK REFERENCE — FOLDER STRUCTURE
+==========================================
+
+project-docs/    → proposal.pdf and srs.pdf go here
+figma-design-images/ → exported Figma screens go here
+html/            → extracted HTML zip files go here
+
+
+==========================================
+SESSION MANAGEMENT — READ THIS FIRST
+==========================================
+
+One session = one task. Never do the full project in one session.
+Split every project into these sessions:
+
+  Session 1 → Document check (Proposal + SRS)
+  Session 2 → SRS vs HTML check
+  Session 3 → Backend build (acf-fields.php in parts)
+  Session 4 → Frontend conversion (one page at a time)
+  Session 5 → Review and fix gaps
+
+------------------------------------------
+SAY THIS AT THE START OF EVERY SESSION:
+------------------------------------------
+
+PROMPT:
+"Work in phases. Do not re-read files you have already read.
+Stop after each task and wait for my confirmation before continuing."
+
+------------------------------------------
+BACKEND BUILD — always in parts:
+------------------------------------------
+
+PROMPT (part 1):
+"Write acf-fields.php — homepage fields only. Stop after that."
+
+PROMPT (part 2):
+"Now write inner page fields only. Stop after that."
+
+PROMPT (part 3):
+"Now write CPT fields only. Stop after that."
+
+------------------------------------------
+FRONTEND CONVERSION — always one page at a time:
+------------------------------------------
+
+PROMPT:
+"Convert front-page.php only. Stop after that."
+
+PROMPT:
+"Now convert template-about.php only. Stop after that."
+
+PROMPT:
+"Now convert template-services.php only. Stop after that."
+
+------------------------------------------
+RESUMING AFTER SESSION RUNS OUT:
+------------------------------------------
+
+PROMPT:
+"Backend is done. We were converting templates.
+front-page.php and template-about.php are done.
+Continue from template-services.php."
+
+==========================================
+HANDLING TOKEN LIMIT ERROR
+==========================================
+
+ERROR YOU MAY SEE:
+"Claude's response exceeded the 32000 output token maximum."
+
+This happens when Claude tries to write a very large file
+(like acf-fields.php with 25+ field groups) all at once.
+
+------------------------------------------
+FIX 1 — Continue from where it stopped:
+------------------------------------------
+
+PROMPT:
+"You hit the token limit while writing acf-fields.php.
+Do not start over. Continue writing from where you stopped.
+Write the remaining field groups only."
+
+------------------------------------------
+FIX 2 — If it keeps hitting the limit, break into parts:
+------------------------------------------
+
+PROMPT (part 1):
+"Write acf-fields.php in parts.
+Start with homepage field groups only. Stop after that."
+
+PROMPT (part 2 — after it finishes):
+"Now write the inner page field groups. Stop after that."
+
+PROMPT (part 3):
+"Now write the CPT field groups."
+
+------------------------------------------
+PREVENT IT — Say this at the start of every large build:
+------------------------------------------
+
+PROMPT:
+"Write acf-fields.php in sections, not all at once.
+Do homepage fields first, then inner pages, then CPTs.
+Wait for my confirmation between each part.
+Every HTML section must have its own ACF tab.
+One section in HTML = one tab in ACF. No exceptions."
+
+------------------------------------------
+RULE:
+Always break large files into sections from the start.
+Never let Claude write 25+ field groups in one shot.
+==========================================
+
+
+==========================================
+END OF CHEAT SHEET
+==========================================

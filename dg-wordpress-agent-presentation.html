@@ -1,0 +1,753 @@
+<title>DG WordPress Agent — Overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --border: #E2E6ED;
+    --text: #0F1623;
+    --text-secondary: #52606D;
+    --accent: #1D4ED8;
+    --accent-light: #EEF2FF;
+    --accent-mid: #BFCFFE;
+    --success: #166534;
+    --success-bg: #DCFCE7;
+    --tag-bg: #F1F4F9;
+    --tag-text: #374151;
+    --flow-line: #CBD5E1;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #21262D;
+      --text: #E6EDF3;
+      --text-secondary: #8B949E;
+      --accent: #4D7FFA;
+      --accent-light: #161F3D;
+      --accent-mid: #1E3A8A;
+      --success: #3FB950;
+      --success-bg: #0D2818;
+      --tag-bg: #1C2128;
+      --tag-text: #8B949E;
+      --flow-line: #30363D;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+  }
+
+  :root[data-theme="light"] {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --border: #E2E6ED;
+    --text: #0F1623;
+    --text-secondary: #52606D;
+    --accent: #1D4ED8;
+    --accent-light: #EEF2FF;
+    --accent-mid: #BFCFFE;
+    --success: #166534;
+    --success-bg: #DCFCE7;
+    --tag-bg: #F1F4F9;
+    --tag-text: #374151;
+    --flow-line: #CBD5E1;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --border: #21262D;
+    --text: #E6EDF3;
+    --text-secondary: #8B949E;
+    --accent: #4D7FFA;
+    --accent-light: #161F3D;
+    --accent-mid: #1E3A8A;
+    --success: #3FB950;
+    --success-bg: #0D2818;
+    --tag-bg: #1C2128;
+    --tag-text: #8B949E;
+    --flow-line: #30363D;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 40px 20px 80px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+  }
+
+  .doc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .doc-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .doc-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .doc-meta span {
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .doc-meta strong {
+    color: var(--text);
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .section-body {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  /* Problem / Solution cards */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 580px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card.problem .card-label { color: #DC2626; }
+  .card.solution .card-label { color: var(--accent); }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card ul li {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .card.problem ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #DC2626;
+    opacity: 0.5;
+  }
+
+  .card.solution ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* Workflow flow */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  .flow-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .flow-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .flow-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .flow-line-seg {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--flow-line);
+    margin: 4px 0;
+  }
+
+  .flow-content {
+    padding-bottom: 28px;
+    padding-top: 4px;
+    flex: 1;
+  }
+
+  .flow-item:last-child .flow-content {
+    padding-bottom: 0;
+  }
+
+  .flow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .flow-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .flow-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 4px;
+    padding: 2px 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .tag.blue {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* Capabilities grid */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .cap-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .cap-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .cap-icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .cap-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .cap-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Rules */
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .rule-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .rule-text {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Stack */
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .stack-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stack-item small {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* Footer */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 10px;
+  }
+
+  .doc-footer span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--success);
+    background: var(--success-bg);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  .highlight-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+</style>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="doc-header">
+    <div class="doc-label">Internal Technical Overview</div>
+    <h1 class="doc-title">DG WordPress Agent</h1>
+    <p class="doc-subtitle">An AI-powered development system that automates the full WordPress theme build process — from project setup to live dynamic templates.</p>
+    <div class="doc-meta">
+      <span><strong>Prepared by:</strong> Saqib Sajid</span>
+      <span><strong>Team:</strong> Digital Gravity</span>
+      <span><strong>Date:</strong> July 2026</span>
+      <span><strong>Version:</strong> 1.0</span>
+    </div>
+  </header>
+
+  <!-- What is it -->
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">What is the DG WordPress Agent?</h2>
+    <p class="section-body">
+      The DG WordPress Agent is a structured AI development system built on top of Claude Code. It combines a boilerplate WordPress theme, a defined ruleset, and a step-by-step workflow so that Claude Code can autonomously handle the full build process of a WordPress project — from initial setup all the way to converting HTML designs into fully dynamic, ACF-powered WordPress templates.
+    </p>
+    <div class="highlight-box">
+      The agent does not replace the developer — it removes all the repetitive, structural work so the developer can focus on decisions, approvals, and quality review.
+    </div>
+  </div>
+
+  <!-- Problem / Solution -->
+  <div class="section">
+    <div class="section-label">The Problem We Solved</div>
+    <h2 class="section-title">Before vs After</h2>
+    <div class="two-col">
+      <div class="card problem">
+        <div class="card-label">Before — Manual Process</div>
+        <ul>
+          <li>Every project built from scratch</li>
+          <li>No standard file structure</li>
+          <li>ACF fields named inconsistently</li>
+          <li>HTML to WordPress conversion done manually</li>
+          <li>No document checking before development</li>
+          <li>Client changes handled with no process</li>
+          <li>High risk of missing sections or fields</li>
+          <li>Time-consuming and error-prone</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <div class="card-label">After — DG WordPress Agent</div>
+        <ul>
+          <li>Every project starts from the same boilerplate</li>
+          <li>Consistent file and folder structure always</li>
+          <li>ACF fields follow strict naming conventions</li>
+          <li>HTML converted to WordPress automatically</li>
+          <li>SRS and Proposal checked before any code</li>
+          <li>Client changes handled with a defined workflow</li>
+          <li>Every section has a show/hide toggle built in</li>
+          <li>Fast, consistent, and reviewable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Workflow -->
+  <div class="section">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Project Lifecycle</h2>
+    <p class="section-body" style="margin-bottom: 8px;">Every project follows the same structured flow. The developer approves each stage before the agent proceeds.</p>
+
+    <div class="flow">
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">1</div>
+          <div class="flow-line-seg"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">Document Check — Proposal & SRS</div>
+          <div class="flow-desc">Agent reads both the client Proposal (from Sales) and the SRS (from PM). It finds gaps between them, flags anything described incorrectly for our WordPress stack, and produces a question list for the PM before any code is written.</div>
+          <div class="flow-tags">
+            <span class="tag">Proposal vs SRS</span>
+            <span class="tag">SRS vs WP Agent</span>
+            <span class="tag">PM Questions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">2</div>
+          <div class="flow-line-seg"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">Project Setup</div>
+          <div class="flow-desc">One command copies the boilerplate, renames all prefixes across every PHP file, updates the theme header, and runs the full Git setup — init, remote, .gitignore, and first push to GitHub.</div>
+          <div class="flow-tags">
+            <span class="tag">Boilerplate copy</span>
+            <span class="tag">Prefix rename</span>
+            <span class="tag">Git init + push</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">3</div>
+          <div class="flow-line-seg"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">SRS vs HTML Check</div>
+          <div class="flow-desc">When HTML files arrive from the HTML team, the agent compares them against the approved SRS. It finds anything in the SRS missing from HTML and anything in HTML not covered by the SRS — before development starts.</div>
+          <div class="flow-tags">
+            <span class="tag">Gap detection</span>
+            <span class="tag">HTML team QA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">4</div>
+          <div class="flow-line-seg"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">Backend Build</div>
+          <div class="flow-desc">Agent reads the HTML files and builds the full WordPress backend — Custom Post Types, ACF Options Pages, and all ACF field groups with correct naming conventions, location rules, and a show/hide toggle on every section.</div>
+          <div class="flow-tags">
+            <span class="tag blue">inc/cpt.php</span>
+            <span class="tag blue">inc/options.php</span>
+            <span class="tag blue">inc/acf-fields.php</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">5</div>
+          <div class="flow-line-seg"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">Frontend Integration</div>
+          <div class="flow-desc">In the same session, the agent converts every HTML section into dynamic WordPress templates. All hardcoded text and images are replaced with ACF field calls. Homepage sections, inner page templates, and the inner hero are all created following boilerplate conventions.</div>
+          <div class="flow-tags">
+            <span class="tag blue">front-page.php</span>
+            <span class="tag blue">template-*.php</span>
+            <span class="tag blue">home-sections/</span>
+            <span class="tag">get_field()</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-spine">
+          <div class="flow-dot">6</div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-title">Ongoing — Changes & Additions</div>
+          <div class="flow-desc">After launch, the agent handles new pages, updated HTML builds, and client design changes — always with a diff report first, approval gate, and a strict rule of never deleting anything permanently on first request.</div>
+          <div class="flow-tags">
+            <span class="tag">New pages</span>
+            <span class="tag">Updated HTML</span>
+            <span class="tag">Client changes</span>
+            <span class="tag">Comment-out before delete</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Capabilities -->
+  <div class="section">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">What the Agent Can Do</h2>
+    <div class="cap-grid">
+      <div class="cap-item">
+        <span class="cap-icon">📄</span>
+        <div class="cap-title">Document Review</div>
+        <div class="cap-desc">Reads Proposal and SRS, finds gaps, flags wrong assumptions before any code is written.</div>
+      </div>
+      <div class="cap-item">
+        <span class="cap-icon">⚙️</span>
+        <div class="cap-title">Project Setup</div>
+        <div class="cap-desc">Copies boilerplate, renames all prefixes, sets up Git — all from one command.</div>
+      </div>
+      <div class="cap-item">
+        <span class="cap-icon">🔍</span>
+        <div class="cap-title">Figma Reading</div>
+        <div class="cap-desc">Reads Figma designs directly via MCP — no image exports needed.</div>
+      </div>
+      <div class="cap-item">
+        <span class="cap-icon">🗄️</span>
+        <div class="cap-title">Backend Build</div>
+        <div class="cap-desc">Registers CPTs, options pages, and all ACF field groups with correct naming and location rules.</div>
+      </div>
+      <div class="cap-item">
+        <span class="cap-icon">🔄</span>
+        <div class="cap-title">HTML Conversion</div>
+        <div class="cap-desc">Converts static HTML to fully dynamic WordPress templates with ACF field calls.</div>
+      </div>
+      <div class="cap-item">
+        <span class="cap-icon">🛡️</span>
+        <div class="cap-title">Safe Change Handling</div>
+        <div class="cap-desc">Diffs before touching anything. Always waits for approval. Never deletes on first request.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Rules -->
+  <div class="section">
+    <div class="section-label">Guardrails</div>
+    <h2 class="section-title">Rules the Agent Always Follows</h2>
+    <div class="rules-list">
+      <div class="rule-item">
+        <span class="rule-badge">Never</span>
+        <span class="rule-text">Start the backend build without developer approval of the plan</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Never</span>
+        <span class="rule-text">Delete ACF fields permanently on first request — always comments out first</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Never</span>
+        <span class="rule-text">Put homepage content fields under Theme Settings — always directly on front_page</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Never</span>
+        <span class="rule-text">Use Gutenberg blocks — ACF only, always</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Always</span>
+        <span class="rule-text">Read reference projects (Baraya + Fibrex) before planning any backend</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Always</span>
+        <span class="rule-text">Add a Section Show / Hide toggle as the first field in every section</span>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">Always</span>
+        <span class="rule-text">Follow strict prefix and naming conventions across all files and field keys</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Stack -->
+  <div class="section">
+    <div class="section-label">Technology</div>
+    <h2 class="section-title">Stack & Tools</h2>
+    <div class="stack-row">
+      <div class="stack-item">Claude Code<small>AI agent runtime</small></div>
+      <div class="stack-item">WordPress<small>CMS platform</small></div>
+      <div class="stack-item">ACF Pro<small>All content fields</small></div>
+      <div class="stack-item">WPML<small>Multilingual support</small></div>
+      <div class="stack-item">Contact Form 7<small>Forms</small></div>
+      <div class="stack-item">Figma MCP<small>Design reading</small></div>
+      <div class="stack-item">GitHub<small>Version control</small></div>
+      <div class="stack-item">WAMP<small>Local environment</small></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="doc-footer">
+    <span>Digital Gravity — Internal Document — July 2026</span>
+    <span class="status-badge"><span class="status-dot"></span>Live in Production</span>
+  </footer>
+
+</div>
